@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-client
+  namespace: lab-12
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-client
+  template:
+    metadata:
+      labels:
+        app: api-client
+    spec:
+      # BUG: serviceAccountName is not specified, so it uses "default" SA
+      # which doesn't have the permissions granted to "api-sa"
+      containers:
+        - name: api-client
+          image: bitnami/kubectl:latest
+          command:
+            - /bin/sh
+            - -c
+            - |
+              while true; do
+                echo "$(date): Attempting to list pods..."
+                kubectl get pods -n lab-12 2>&1
+                sleep 30
+              done
