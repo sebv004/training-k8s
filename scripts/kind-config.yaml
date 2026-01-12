@@ -1,0 +1,45 @@
+# Kind cluster configuration for Kubernetes training labs
+# This configuration creates a multi-node cluster suitable for:
+# - Networking labs (services, network policies, DNS)
+# - Storage labs (PVs, PVCs, storage classes)
+# - RBAC labs (roles, bindings, service accounts)
+# - Scheduling labs (node selectors, affinity, taints/tolerations)
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+# Cluster name for easy identification
+name: k8s-training
+
+nodes:
+  # Control plane node
+  # Runs the Kubernetes API server, scheduler, controller manager, and etcd
+  - role: control-plane
+    # Extra port mappings for NodePort services (useful for exposing labs)
+    extraPortMappings:
+      # Map host port 30000-30100 range for NodePort services
+      - containerPort: 30000
+        hostPort: 30000
+        protocol: TCP
+      - containerPort: 30001
+        hostPort: 30001
+        protocol: TCP
+      - containerPort: 30002
+        hostPort: 30002
+        protocol: TCP
+
+  # Worker node 1
+  # Used for running workloads and demonstrating scheduling scenarios
+  - role: worker
+    labels:
+      # Custom label for demonstrating node selectors and affinity
+      node-type: worker
+      zone: zone-a
+
+  # Worker node 2
+  # Second worker enables multi-node scheduling scenarios
+  - role: worker
+    labels:
+      # Different zone label for demonstrating zone-aware scheduling
+      node-type: worker
+      zone: zone-b
