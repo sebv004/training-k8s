@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: private-app
+  labels:
+    app: private-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: private-app
+  template:
+    metadata:
+      labels:
+        app: private-app
+    spec:
+      containers:
+      - name: private-app
+        # This image is from a fake private registry - will fail to pull
+        # In a real scenario, this would be your company's private registry
+        image: private-registry.example.com/app:v1
+        ports:
+        - containerPort: 80
+      # NOTE: No imagePullSecrets configured - this is the bug!
+      # In production, you would need:
+      # imagePullSecrets:
+      # - name: regcred

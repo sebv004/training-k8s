@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp
+  labels:
+    app: webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webapp
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+      - name: webapp
+        image: busybox:1.36
+        command:
+        - /bin/sh
+        - -c
+        - |
+          # Simulate an application that requires DATABASE_URL
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Error: DATABASE_URL environment variable is required"
+            exit 1
+          fi
+          echo "Application started successfully with DATABASE_URL=${DATABASE_URL}"
+          # Keep the container running
+          sleep infinity
+        # NOTE: No env vars configured - this is the bug!
