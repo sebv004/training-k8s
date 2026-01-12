@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: TBD
 
 Plans:
-- [ ] 01-01: Project structure and documentation framework
+- [x] 01-01: Project structure and documentation framework
 - [ ] 01-02: Kind cluster configuration and helper scripts
 - [ ] 01-03: Lab framework (setup/teardown/verify patterns)
 
@@ -80,7 +80,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/3 | Not started | - |
+| 1. Foundation | 1/3 | In progress | - |
 | 2. CKA Theory Refresh | 0/6 | Not started | - |
 | 3. Support Case Labs | 0/5 | Not started | - |
 | 4. Polish & Validation | 0/2 | Not started | - |
