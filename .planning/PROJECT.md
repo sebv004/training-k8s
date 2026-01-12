@@ -1,5 +1,11 @@
 # K8s Interview Training
 
+## Current State (Updated: 2026-01-12)
+
+**Shipped:** v1.0 MVP (2026-01-12)
+**Status:** Complete
+**Codebase:** 18,029 lines (markdown, shell, YAML), kind-based labs, pure Kubernetes
+
 ## Vision
 
 A comprehensive Kubernetes training program designed to prepare CKA-certified professionals for DevOps interview exams. The training bridges the gap between having a certification and being interview-ready by combining theoretical refresher content with realistic hands-on troubleshooting scenarios.
@@ -48,18 +54,6 @@ How we know this worked:
 - CKS security specialization content
 - Video content or interactive UI
 
-## Context
-
-This is a greenfield project — no existing training material to build on.
-
-The training is structured as documentation and scripts, not a web application. Part 1 is written theory content, Part 2 is hands-on labs using kind clusters that can be spun up locally.
-
-Kind was chosen for labs because:
-- Lightweight, runs anywhere Docker runs
-- Easy to create/destroy clusters quickly
-- Can simulate multi-node scenarios
-- No cloud costs or credentials needed
-
 ## Constraints
 
 - **Environment**: kind (Kubernetes in Docker) — all labs must work with kind
@@ -76,14 +70,6 @@ Key decisions from project exploration:
 | Lab format | Scripts + guides | Reproducible broken states with solutions |
 | Scope | CKA-level only | Target audience already has CKA, not CKAD/CKS |
 
-## Open Questions
-
-Things to figure out during execution:
-
-- [ ] Exact 15 scenarios to include (which failure modes are most interview-relevant?)
-- [ ] How to structure theory refresh (by domain? by concept?)
-- [ ] Single cluster vs multi-node kind setup for scenarios
-- [ ] Difficulty progression (easy → hard, or random mix?)
-
 ---
 *Initialized: 2026-01-12*
+*Shipped: v1.0 MVP 2026-01-12*
