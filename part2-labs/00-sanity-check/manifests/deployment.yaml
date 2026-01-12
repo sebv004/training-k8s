@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sanity-check
+  labels:
+    app: sanity-check
+spec:
+  replicas: 0  # Intentionally set to 0 - this is the "broken" state
+  selector:
+    matchLabels:
+      app: sanity-check
+  template:
+    metadata:
+      labels:
+        app: sanity-check
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            memory: "64Mi"
+            cpu: "100m"
+          requests:
+            memory: "32Mi"
+            cpu: "50m"
