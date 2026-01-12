@@ -46,7 +46,7 @@ Plans:
 - [x] 02-02: Networking content (Services, Ingress, NetworkPolicies, DNS)
 - [x] 02-03: Storage content (PV, PVC, StorageClasses)
 - [x] 02-04: Security content (RBAC, ServiceAccounts, SecurityContexts)
-- [ ] 02-05: Cluster Architecture content (etcd, control plane, kubelet)
+- [x] 02-05: Cluster Architecture content (etcd, control plane, kubelet)
 - [ ] 02-06: Troubleshooting fundamentals content
 
 ### Phase 3: Support Case Labs
@@ -81,6 +81,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-01-12 |
-| 2. CKA Theory Refresh | 4/6 | In progress | - |
+| 2. CKA Theory Refresh | 5/6 | In progress | - |
 | 3. Support Case Labs | 0/5 | Not started | - |
 | 4. Polish & Validation | 0/2 | Not started | - |
