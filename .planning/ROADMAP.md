@@ -17,7 +17,7 @@ None
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project structure, kind environment, lab framework
-- [ ] **Phase 2: CKA Theory Refresh** - Written content covering all CKA domains
+- [ ] **Phase 2: CKA Theory Refresh** - Written content covering all CKA domains (In progress)
 - [ ] **Phase 3: Support Case Labs** - 15 hands-on troubleshooting scenarios
 - [ ] **Phase 4: Polish & Validation** - Testing all labs, final documentation
 
@@ -42,7 +42,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 02-01: Workloads & Scheduling content
+- [x] 02-01: Workloads & Scheduling content
 - [ ] 02-02: Networking content (Services, Ingress, NetworkPolicies, DNS)
 - [ ] 02-03: Storage content (PV, PVC, StorageClasses)
 - [ ] 02-04: Security content (RBAC, ServiceAccounts, SecurityContexts)
@@ -81,6 +81,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-01-12 |
-| 2. CKA Theory Refresh | 0/6 | Not started | - |
+| 2. CKA Theory Refresh | 1/6 | In progress | - |
 | 3. Support Case Labs | 0/5 | Not started | - |
 | 4. Polish & Validation | 0/2 | Not started | - |
