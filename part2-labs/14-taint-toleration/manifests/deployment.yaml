@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: new-app
+  labels:
+    app: new-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: new-app
+  template:
+    metadata:
+      labels:
+        app: new-app
+    spec:
+      containers:
+      - name: app
+        image: busybox:1.36
+        command:
+        - /bin/sh
+        - -c
+        - |
+          echo "Application started successfully"
+          # Keep the container running
+          while true; do
+            echo "App running at $(date)"
+            sleep 60
+          done
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+      # BUG: No tolerations defined!
+      # The node has been tainted with dedicated=special:NoSchedule
+      # but this pod has no toleration for it, so it won't schedule

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resource-hungry
+  labels:
+    app: resource-hungry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: resource-hungry
+  template:
+    metadata:
+      labels:
+        app: resource-hungry
+    spec:
+      containers:
+      - name: data-processor
+        image: busybox:1.36
+        command:
+        - /bin/sh
+        - -c
+        - |
+          echo "Data processor started"
+          # Simulate a data processing application
+          while true; do
+            echo "Processing data batch at $(date)"
+            sleep 60
+          done
+        # BUG: Requesting way more memory than any node has!
+        # This will cause the pod to stay Pending forever
+        resources:
+          requests:
+            memory: "64Gi"
+            cpu: "100m"
