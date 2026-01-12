@@ -70,7 +70,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 04-01: Lab validation (run all scenarios, verify solutions work)
+- [x] 04-01: Lab validation (run all scenarios, verify solutions work)
 - [ ] 04-02: Documentation review and completion
 
 ## Progress
@@ -83,4 +83,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation | 3/3 | Complete | 2026-01-12 |
 | 2. CKA Theory Refresh | 6/6 | Complete | 2026-01-12 |
 | 3. Support Case Labs | 5/5 | Complete | 2026-01-12 |
-| 4. Polish & Validation | 0/2 | Not started | - |
+| 4. Polish & Validation | 1/2 | In progress | - |
