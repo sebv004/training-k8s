@@ -58,7 +58,7 @@ Plans:
 
 Plans:
 - [x] 03-01: Pod failure scenarios (CrashLoopBackOff, ImagePull, resource limits)
-- [ ] 03-02: Networking scenarios (Service connectivity, DNS, NetworkPolicy blocks)
+- [x] 03-02: Networking scenarios (Service connectivity, DNS, NetworkPolicy blocks)
 - [ ] 03-03: Storage scenarios (PVC pending, mount failures, permissions)
 - [ ] 03-04: RBAC scenarios (permission denied, ServiceAccount issues)
 - [ ] 03-05: Scheduling scenarios (node affinity, taints/tolerations, resource constraints)
@@ -82,5 +82,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-01-12 |
 | 2. CKA Theory Refresh | 6/6 | Complete | 2026-01-12 |
-| 3. Support Case Labs | 1/5 | In progress | - |
+| 3. Support Case Labs | 2/5 | In progress | - |
 | 4. Polish & Validation | 0/2 | Not started | - |

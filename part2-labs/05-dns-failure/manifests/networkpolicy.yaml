@@ -1,0 +1,13 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: strict-egress
+spec:
+  podSelector:
+    matchLabels:
+      app: webapp
+  policyTypes:
+  - Egress
+  # BUG: No egress rules defined means ALL egress is blocked
+  # This blocks DNS queries to kube-dns, breaking name resolution
+  egress: []
