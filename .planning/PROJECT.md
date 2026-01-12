@@ -16,12 +16,12 @@ There's a gap between "I passed CKA" and "I can confidently troubleshoot any K8s
 
 How we know this worked:
 
-- [ ] Part 1 covers all CKA curriculum domains in a concise, refresher format
-- [ ] Part 2 provides 15 distinct, realistic support case scenarios
-- [ ] Each scenario runs on kind with clear setup/teardown scripts
-- [ ] Scenarios cover mixed real-world issues (pods, networking, storage, RBAC, etc.)
-- [ ] Solutions provided with explanations of root cause and fix
-- [ ] A user can go from "rusty CKA" to "interview-confident" by completing the training
+- [x] Part 1 covers all CKA curriculum domains in a concise, refresher format
+- [x] Part 2 provides 15 distinct, realistic support case scenarios
+- [x] Each scenario runs on kind with clear setup/teardown scripts
+- [x] Scenarios cover mixed real-world issues (pods, networking, storage, RBAC, etc.)
+- [x] Solutions provided with explanations of root cause and fix
+- [x] A user can go from "rusty CKA" to "interview-confident" by completing the training
 
 ## Scope
 
