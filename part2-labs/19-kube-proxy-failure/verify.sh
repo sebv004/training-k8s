@@ -19,7 +19,8 @@ fi
 
 # Check if kube-proxy pods are running
 echo "Checking if kube-proxy is running..."
-KUBE_PROXY_PODS=$(kubectl get pods -n kube-system -l k8s-app=kube-proxy --no-headers 2>/dev/null | grep -c "Running" || echo "0")
+KUBE_PROXY_PODS=$(kubectl get pods -n kube-system -l k8s-app=kube-proxy --no-headers 2>/dev/null | grep -c "Running" 2>/dev/null || true)
+KUBE_PROXY_PODS=${KUBE_PROXY_PODS:-0}
 
 if [[ "${KUBE_PROXY_PODS}" -eq 0 ]]; then
     echo "FAIL: kube-proxy is not running."

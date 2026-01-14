@@ -6,7 +6,13 @@ set -e
 # Exit 0 = solved, Exit 1 = not solved
 
 LAB_NAME="lab-20"
-WORKER_NODE="kind-worker"
+# Dynamically find first worker node (works with any kind cluster name)
+# Check both running and stopped containers
+WORKER_NODE=$(docker ps -a --filter "name=worker" --format '{{.Names}}' | grep -v "worker2" | head -1)
+if [[ -z "${WORKER_NODE}" ]]; then
+    echo "FAIL: Could not find worker node container."
+    exit 1
+fi
 
 echo "=== Lab 20: Worker Node Complete Failure - Verification ==="
 echo ""
@@ -23,8 +29,8 @@ echo "Checking if worker node container is running..."
 if ! docker ps --format '{{.Names}}' | grep -q "^${WORKER_NODE}$"; then
     echo "FAIL: Worker node container '${WORKER_NODE}' is not running."
     echo ""
-    echo "All kind containers:"
-    docker ps -a --filter "name=kind" --format "table {{.Names}}\t{{.Status}}"
+    echo "Cluster containers:"
+    docker ps -a --filter "name=worker" --format "table {{.Names}}\t{{.Status}}"
     echo ""
     echo "Lab 20 NOT SOLVED"
     echo ""

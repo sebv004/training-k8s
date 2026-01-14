@@ -8,7 +8,12 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 LAB_NAME="lab-17"
-CONTROL_PLANE_NODE="kind-control-plane"
+# Dynamically find control plane node (works with any kind cluster name)
+CONTROL_PLANE_NODE=$(docker ps --filter "name=control-plane" --format '{{.Names}}' | head -1)
+if [[ -z "${CONTROL_PLANE_NODE}" ]]; then
+    echo "ERROR: Could not find control plane node container."
+    exit 1
+fi
 ETCD_MANIFEST="/etc/kubernetes/manifests/etcd.yaml"
 
 echo "=== Lab 17: etcd Static Pod Failure - Setup ==="
@@ -51,7 +56,7 @@ echo ""
 echo "Your task: Find out why the cluster is down and fix it!"
 echo ""
 echo "Hint: You can still access the node with:"
-echo "      docker exec -it kind-control-plane bash"
+echo "      docker exec -it ${CONTROL_PLANE_NODE} bash"
 echo ""
 echo "Good luck!"
 echo ""

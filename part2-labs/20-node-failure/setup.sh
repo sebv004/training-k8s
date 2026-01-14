@@ -8,7 +8,13 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 LAB_NAME="lab-20"
-WORKER_NODE="kind-worker"
+# Dynamically find first worker node (works with any kind cluster name)
+WORKER_NODE=$(docker ps --filter "name=worker" --format '{{.Names}}' | grep -v "worker2" | head -1)
+if [[ -z "${WORKER_NODE}" ]]; then
+    echo "ERROR: Could not find worker node container."
+    echo "This lab requires a kind cluster with at least one worker node."
+    exit 1
+fi
 
 echo "=== Lab 20: Worker Node Complete Failure - Setup ==="
 echo ""
@@ -21,16 +27,7 @@ if ! "${REPO_ROOT}/scripts/cluster-status.sh" > /dev/null 2>&1; then
 fi
 
 echo "Cluster is ready."
-echo ""
-
-# Check that worker node exists
-if ! docker ps --format '{{.Names}}' | grep -q "^${WORKER_NODE}$"; then
-    echo "ERROR: Worker node '${WORKER_NODE}' not found."
-    echo "This lab requires a kind cluster with multiple nodes."
-    exit 1
-fi
-
-echo "Worker node '${WORKER_NODE}' found."
+echo "Using worker node: ${WORKER_NODE}"
 echo ""
 
 # Create the namespace

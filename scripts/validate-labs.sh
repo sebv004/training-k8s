@@ -2,7 +2,7 @@
 set -e
 
 # Lab Validation Script
-# Validates all 16 labs (00-15) work correctly end-to-end
+# Validates all 21 labs (00-20) work correctly end-to-end
 # For each lab: setup → verify broken → apply fix → verify fixed → teardown
 
 # Get the directory where this script is located
@@ -178,6 +178,84 @@ EOF
             ]'
             kubectl wait --for=condition=available deployment/zone-app -n lab-15 --timeout=60s 2>/dev/null || sleep 10
             ;;
+        "16-scheduler-manifest")
+            # Dynamically find control plane node
+            local ctrl_node=$(docker ps --filter "name=control-plane" --format '{{.Names}}' | head -1)
+            # Fix the typo in kube-scheduler image name
+            docker exec "${ctrl_node}" sed -i 's/kube-schedulerrrr/kube-scheduler/g' /etc/kubernetes/manifests/kube-scheduler.yaml
+            # Wait for scheduler to recover
+            print_status "$YELLOW" "WAIT" "Waiting for scheduler to recover (up to 60s)..."
+            sleep 10
+            for i in {1..10}; do
+                if kubectl get pods -n kube-system -l component=kube-scheduler --no-headers 2>/dev/null | grep -q "Running"; then
+                    break
+                fi
+                sleep 5
+            done
+            # Wait for test-app deployment to be scheduled
+            kubectl wait --for=condition=available deployment/test-app -n lab-16 --timeout=120s 2>/dev/null || sleep 20
+            ;;
+        "17-etcd-failure")
+            # Dynamically find control plane node
+            local ctrl_node=$(docker ps --filter "name=control-plane" --format '{{.Names}}' | head -1)
+            # Fix the data-dir path in etcd manifest
+            docker exec "${ctrl_node}" sed -i 's|--data-dir=/var/lib/etcd-broken|--data-dir=/var/lib/etcd|g' /etc/kubernetes/manifests/etcd.yaml
+            docker exec "${ctrl_node}" sed -i 's|path: /var/lib/etcd-broken|path: /var/lib/etcd|g' /etc/kubernetes/manifests/etcd.yaml
+            # Wait for etcd and API server to recover
+            print_status "$YELLOW" "WAIT" "Waiting for etcd to recover (up to 90s)..."
+            for i in {1..18}; do
+                if kubectl get nodes &>/dev/null; then
+                    break
+                fi
+                sleep 5
+            done
+            sleep 5  # Extra buffer for stability
+            ;;
+        "18-kubelet-issue")
+            # Dynamically find first worker node
+            local worker_node=$(docker ps --filter "name=worker" --format '{{.Names}}' | grep -v "worker2" | head -1)
+            # Start the kubelet service on the worker node
+            docker exec "${worker_node}" systemctl start kubelet
+            # Wait for node to become Ready
+            print_status "$YELLOW" "WAIT" "Waiting for node to become Ready (up to 60s)..."
+            for i in {1..12}; do
+                if kubectl get node "${worker_node}" --no-headers 2>/dev/null | grep -q " Ready"; then
+                    break
+                fi
+                sleep 5
+            done
+            # Wait for test-app deployment to have ready replicas
+            kubectl wait --for=condition=available deployment/test-app -n lab-18 --timeout=90s 2>/dev/null || sleep 15
+            ;;
+        "19-kube-proxy-failure")
+            # Re-apply the kube-proxy DaemonSet from backup
+            kubectl apply -f "${LABS_DIR}/19-kube-proxy-failure/kube-proxy-backup.yaml"
+            # Wait for kube-proxy pods to be running
+            print_status "$YELLOW" "WAIT" "Waiting for kube-proxy pods to start (up to 60s)..."
+            for i in {1..12}; do
+                if kubectl get pods -n kube-system -l k8s-app=kube-proxy --no-headers 2>/dev/null | grep -q "Running"; then
+                    break
+                fi
+                sleep 5
+            done
+            sleep 5  # Extra time for iptables rules to be programmed
+            ;;
+        "20-node-failure")
+            # Dynamically find first worker node (from all containers, including stopped)
+            local worker_node=$(docker ps -a --filter "name=worker" --format '{{.Names}}' | grep -v "worker2" | head -1)
+            # Start the stopped worker node container
+            docker start "${worker_node}"
+            # Wait for node to rejoin cluster and become Ready
+            print_status "$YELLOW" "WAIT" "Waiting for node to rejoin cluster (up to 90s)..."
+            for i in {1..18}; do
+                if kubectl get node "${worker_node}" --no-headers 2>/dev/null | grep -q " Ready"; then
+                    break
+                fi
+                sleep 5
+            done
+            # Wait for test-app to be rescheduled/ready
+            kubectl wait --for=condition=available deployment/test-app -n lab-20 --timeout=90s 2>/dev/null || sleep 15
+            ;;
         *)
             print_status "$RED" "ERROR" "Unknown lab: $lab"
             return 1
@@ -300,6 +378,11 @@ main() {
         "13-insufficient-resources"
         "14-taint-toleration"
         "15-node-affinity"
+        "16-scheduler-manifest"
+        "17-etcd-failure"
+        "18-kubelet-issue"
+        "19-kube-proxy-failure"
+        "20-node-failure"
     )
 
     echo ""

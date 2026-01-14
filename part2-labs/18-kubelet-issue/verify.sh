@@ -6,7 +6,12 @@ set -e
 # Exit 0 = solved, Exit 1 = not solved
 
 LAB_NAME="lab-18"
-WORKER_NODE="kind-worker"
+# Dynamically find first worker node (works with any kind cluster name)
+WORKER_NODE=$(docker ps --filter "name=worker" --format '{{.Names}}' | grep -v "worker2" | head -1)
+if [[ -z "${WORKER_NODE}" ]]; then
+    echo "FAIL: Could not find worker node container."
+    exit 1
+fi
 
 echo "=== Lab 18: Worker Node NotReady (Kubelet Issue) - Verification ==="
 echo ""

@@ -5,7 +5,8 @@ set -e
 # Restarts kubelet and cleans up lab resources
 
 LAB_NAME="lab-18"
-WORKER_NODE="kind-worker"
+# Dynamically find first worker node (works with any kind cluster name)
+WORKER_NODE=$(docker ps --filter "name=worker" --format '{{.Names}}' | grep -v "worker2" | head -1)
 
 echo "=== Lab 18: Worker Node NotReady (Kubelet Issue) - Teardown ==="
 echo ""

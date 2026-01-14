@@ -3,7 +3,7 @@
 ## Milestones
 
 - [v1.0 MVP](milestones/v1.0-ROADMAP.md) - Phases 1-4 (16 plans) - SHIPPED 2026-01-12
-- [v1.1 Advanced Infrastructure Labs](milestones/v1.1-ROADMAP.md) - Phase 5 - IN PROGRESS
+- [v1.1 Advanced Infrastructure Labs](milestones/v1.1-ROADMAP.md) - Phases 5-6 - IN PROGRESS
 
 ## Current Milestone: v1.1 Advanced Infrastructure Labs
 
@@ -23,6 +23,20 @@ Plans:
 - Lab 18: Worker node NotReady (kubelet stopped)
 - Lab 19: kube-proxy failure (service routing broken)
 - Lab 20: Worker node complete failure (docker stop)
+
+### Phase 6: Validate Labs on KIND
+
+**Goal:** Test and verify labs 15-20 work correctly on local KIND cluster
+**Depends on:** Phase 5
+**Plans:** 1 plan
+
+Plans:
+- [x] 06-01: Extend validate-labs.sh and run full validation
+
+**Details:**
+- Extend validate-labs.sh with fix commands for labs 16-20
+- Run full validation suite to verify all 21 labs work correctly
+- Each lab cycle: setup (broken) → fix → verify (pass) → teardown
 
 ---
 
@@ -51,6 +65,7 @@ Build a comprehensive Kubernetes interview preparation program: theory refresh c
 | 3. Support Case Labs | v1.0 | 5/5 | Complete | 2026-01-12 |
 | 4. Polish & Validation | v1.0 | 2/2 | Complete | 2026-01-12 |
 | 5. Advanced Infrastructure Labs | v1.1 | 2/2 | Complete | 2026-01-14 |
+| 6. Validate Labs on KIND | v1.1 | 1/1 | Complete | 2026-01-14 |
 
 **v1.0:** 4 phases, 16 plans, 100% complete
-**v1.1:** 1 phase, 2 plans, 100% complete
+**v1.1:** 2 phases, 3 plans, 100% complete

@@ -5,7 +5,8 @@ set -e
 # Checks if etcd is running and kubectl works
 # Exit 0 = solved, Exit 1 = not solved
 
-CONTROL_PLANE_NODE="kind-control-plane"
+# Dynamically find control plane node (works with any kind cluster name)
+CONTROL_PLANE_NODE=$(docker ps --filter "name=control-plane" --format '{{.Names}}' | head -1)
 
 echo "=== Lab 17: etcd Static Pod Failure - Verification ==="
 echo ""

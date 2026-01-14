@@ -5,7 +5,12 @@ set -e
 # Restores the scheduler manifest and cleans up lab resources
 
 LAB_NAME="lab-16"
-CONTROL_PLANE_NODE="kind-control-plane"
+# Dynamically find control plane node (works with any kind cluster name)
+CONTROL_PLANE_NODE=$(docker ps --filter "name=control-plane" --format '{{.Names}}' | head -1)
+if [[ -z "${CONTROL_PLANE_NODE}" ]]; then
+    echo "ERROR: Could not find control plane node container."
+    exit 1
+fi
 SCHEDULER_MANIFEST="/etc/kubernetes/manifests/kube-scheduler.yaml"
 
 echo "=== Lab 16: Scheduler Static Pod Manifest Error - Teardown ==="

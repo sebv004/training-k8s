@@ -6,7 +6,9 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAB_NAME="lab-20"
-WORKER_NODE="kind-worker"
+# Dynamically find first worker node (works with any kind cluster name)
+# Check both running and stopped containers
+WORKER_NODE=$(docker ps -a --filter "name=worker" --format '{{.Names}}' | grep -v "worker2" | head -1)
 
 echo "=== Lab 20: Worker Node Complete Failure - Teardown ==="
 echo ""
