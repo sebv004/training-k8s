@@ -432,3 +432,47 @@ kubectl delete pods --field-selector=status.phase=Succeeded
 # Clean up failed pods
 kubectl delete pods --field-selector=status.phase=Failed
 ```
+
+
+From outside the node
+1. Using kubectl (easiest)
+
+
+kubectl get --raw='/healthz'
+kubectl get --raw='/readyz'
+kubectl get --raw='/readyz?verbose'
+2. Via the cluster endpoint
+
+
+# Using your kubeconfig's server address
+curl -k https://<cluster-api-server>:6443/healthz
+
+# Or with proper auth
+curl --cacert /path/to/ca.crt \
+     --cert /path/to/client.crt \
+     --key /path/to/client.key \
+     https://<api-server>:6443/healthz
+3. Using kubectl proxy
+
+
+# Start proxy in background
+kubectl proxy &
+
+# Then access without auth
+curl http://localhost:8001/healthz
+curl http://localhost:8001/readyz?verbose
+When you need to be on the node
+You typically only need direct node access (curl -k https://localhost:6443/...) when:
+
+The API server is completely down and kubectl doesn't work
+You're troubleshooting network/certificate issues
+You're debugging during cluster bootstrap
+Quick health check
+The simplest test is just:
+
+
+kubectl cluster-info
+kubectl get nodes
+
+kubectl get --raw='/healthz/controller-manager'
+kubectl -n kube-system exec -it etcd-<node> -- etcdctl endpoint health
