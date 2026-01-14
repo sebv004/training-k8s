@@ -40,12 +40,11 @@ fi
 echo "Endpoints found: ${ENDPOINTS}"
 echo ""
 echo "Testing connectivity to service..."
-POD_NAME=$(kubectl get pods -n "${LAB_NAME}" -l app=backend -o jsonpath='{.items[0].metadata.name}')
-RESPONSE=$(kubectl exec -n "${LAB_NAME}" "${POD_NAME}" -- wget -q -O - --timeout=5 http://backend-svc 2>/dev/null | head -c 100 || echo "")
+RESPONSE=$(kubectl run curl-test -n "${LAB_NAME}" --rm -i --restart=Never --image=curlimages/curl:latest -- -s -o /dev/null -w "%{http_code}" --connect-timeout 5 http://backend-svc 2>&1 | grep -oE '^[0-9]+' | head -1 || echo "")
 
-if [ -z "$RESPONSE" ]; then
+if [ "$RESPONSE" != "200" ]; then
     echo ""
-    echo "FAIL: Service has endpoints but connection failed."
+    echo "FAIL: Service has endpoints but connection failed (HTTP: ${RESPONSE:-timeout})."
     exit 1
 fi
 

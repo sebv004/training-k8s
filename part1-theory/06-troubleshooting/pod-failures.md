@@ -367,3 +367,67 @@ kubectl get configmap,secret -n <ns>    # Verify resources exist
 kubectl describe pod <pod> | grep -A 3 "Last State:"
 kubectl top pod <pod>                   # Check memory usage
 ```
+
+Test using registry‑specific APIs (optional but useful)
+Harbor
+bash
+curl -u "user:password" https://harbor.example.com/api/v2.0/projects
+GitLab Container Registry
+bash
+curl -u "user:password" https://gitlab.example.com/jwt/auth
+GitHub Container Registry
+bash
+curl -u "user:token" https://ghcr.io/v2/
+AWS ECR
+ECR uses tokens, so you test by requesting a token:
+
+bash
+aws ecr get-login-password --region <region>
+
+
+Test the credentials using Artifactory’s REST API
+Artifactory exposes a simple endpoint that requires authentication:
+
+Option A — Ping the system endpoint
+bash
+curl -u "user:password" https://my-artifactory.example.com/artifactory/api/system/ping
+Expected results:
+
+Valid credentials → OK
+
+Invalid credentials → 401 Unauthorized
+
+This is the most reliable test.
+
+Option B — Test access to a repository
+If you want to confirm access to a specific Docker repo:
+
+bash
+curl -u "user:password" https://my-artifactory.example.com/artifactory/api/docker/<repo-name>/v2/
+Valid credentials + correct permissions:
+
+Returns 200 OK or a token challenge (normal for Docker v2)
+
+Invalid credentials or insufficient permissions:
+
+401 Unauthorized
+
+403 Forbidden
+
+🧱 Step 3 — Test pulling via container runtime (optional)
+If you're on a Kubernetes node and want to test exactly what the node sees:
+
+bash
+sudo crictl pull <registry>/<image>:<tag> --creds user:password
+This bypasses Kubernetes and talks directly to containerd/CRI‑O.
+
+🌐 Step 4 — Test network reachability (if needed)
+bash
+curl -v https://my-artifactory.example.com/artifactory/
+If this fails, the issue is network or TLS, not credentials.
+
+🧩 Summary
+To test Artifactory credentials without Docker, use:
+
+bash
+curl -u "user:password" https://<artifactory>/artifactory/api/system/ping
