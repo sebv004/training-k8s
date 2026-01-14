@@ -15,7 +15,7 @@
 
 Plans:
 - [x] 05-01: Control Plane Labs (labs 16-17: scheduler manifest error, etcd failure)
-- [ ] 05-02: Node & Network Labs (labs 18-20: kubelet issue, kube-proxy failure, node failure)
+- [x] 05-02: Node & Network Labs (labs 18-20: kubelet issue, kube-proxy failure, node failure)
 
 **Labs:**
 - Lab 16: Scheduler static pod manifest error
@@ -50,7 +50,7 @@ Build a comprehensive Kubernetes interview preparation program: theory refresh c
 | 2. CKA Theory Refresh | v1.0 | 6/6 | Complete | 2026-01-12 |
 | 3. Support Case Labs | v1.0 | 5/5 | Complete | 2026-01-12 |
 | 4. Polish & Validation | v1.0 | 2/2 | Complete | 2026-01-12 |
-| 5. Advanced Infrastructure Labs | v1.1 | 1/2 | In progress | - |
+| 5. Advanced Infrastructure Labs | v1.1 | 2/2 | Complete | 2026-01-14 |
 
 **v1.0:** 4 phases, 16 plans, 100% complete
-**v1.1:** 1 phase, 2 plans, 50% complete
+**v1.1:** 1 phase, 2 plans, 100% complete

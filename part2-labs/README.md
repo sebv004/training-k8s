@@ -81,6 +81,21 @@ cd 00-sanity-check
 | [14](14-taint-toleration/) | Taint Without Toleration | Pod cannot schedule on tainted nodes without matching toleration |
 | [15](15-node-affinity/) | Node Affinity Mismatch | Pod requires node labels that don't exist in the cluster |
 
+### Control Plane Issues (Labs 16-17)
+
+| Lab | Name | Description |
+|-----|------|-------------|
+| [16](16-apiserver-down/) | API Server Unavailable | Scheduler static pod manifest error prevents scheduling |
+| [17](17-etcd-issue/) | etcd Cluster Failure | etcd static pod failure causes cluster data unavailability |
+
+### Node & Infrastructure (Labs 18-20)
+
+| Lab | Name | Description |
+|-----|------|-------------|
+| [18](18-kubelet-issue/) | Worker Node NotReady | Kubelet stopped, causing node to go NotReady |
+| [19](19-kube-proxy-failure/) | Service Routing Broken | kube-proxy failure breaks ClusterIP service connectivity |
+| [20](20-node-failure/) | Worker Node Failure | Complete node failure simulation with docker stop |
+
 ---
 
 ## Utility
