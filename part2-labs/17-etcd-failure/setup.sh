@@ -29,16 +29,38 @@ fi
 echo "Cluster is ready."
 echo ""
 
-# Backup the original etcd manifest
-echo "Backing up original etcd manifest..."
-docker exec "${CONTROL_PLANE_NODE}" cp "${ETCD_MANIFEST}" "${ETCD_MANIFEST}.backup"
+# Check if already broken (idempotency)
+if docker exec "${CONTROL_PLANE_NODE}" grep -q "etcd-broken" "${ETCD_MANIFEST}" 2>/dev/null; then
+    echo "Lab already set up (etcd manifest already broken)."
+    echo ""
+    echo "=== Lab 17 Ready ==="
+    echo ""
+    echo "Scenario: The cluster is completely unresponsive!"
+    echo ""
+    echo "Hint: You can still access the node with:"
+    echo "      docker exec -it ${CONTROL_PLANE_NODE} bash"
+    echo ""
+    exit 0
+fi
 
-# Change the data directory to a nonexistent path
+# Backup the original etcd manifest (only if backup doesn't exist or is also broken)
+echo "Backing up original etcd manifest..."
+if docker exec "${CONTROL_PLANE_NODE}" test -f "${ETCD_MANIFEST}.backup" 2>/dev/null; then
+    # If backup exists but is broken, don't overwrite with current (also broken) manifest
+    if docker exec "${CONTROL_PLANE_NODE}" grep -q "etcd-broken" "${ETCD_MANIFEST}.backup" 2>/dev/null; then
+        echo "WARNING: Existing backup is corrupted. Using current manifest as backup."
+        docker exec "${CONTROL_PLANE_NODE}" cp "${ETCD_MANIFEST}" "${ETCD_MANIFEST}.backup"
+    fi
+else
+    docker exec "${CONTROL_PLANE_NODE}" cp "${ETCD_MANIFEST}" "${ETCD_MANIFEST}.backup"
+fi
+
+# Change the data directory to a nonexistent path (use exact match to avoid double-substitution)
 echo "Breaking etcd manifest..."
-docker exec "${CONTROL_PLANE_NODE}" sed -i 's|--data-dir=/var/lib/etcd|--data-dir=/var/lib/etcd-broken|g' "${ETCD_MANIFEST}"
+docker exec "${CONTROL_PLANE_NODE}" sed -i 's|--data-dir=/var/lib/etcd$|--data-dir=/var/lib/etcd-broken|g' "${ETCD_MANIFEST}"
 
 # Also need to update the volume mount path so container starts but can't find data
-docker exec "${CONTROL_PLANE_NODE}" sed -i 's|path: /var/lib/etcd|path: /var/lib/etcd-broken|g' "${ETCD_MANIFEST}"
+docker exec "${CONTROL_PLANE_NODE}" sed -i 's|path: /var/lib/etcd$|path: /var/lib/etcd-broken|g' "${ETCD_MANIFEST}"
 
 # Wait for etcd to fail and API to become unresponsive
 echo "Waiting for etcd to fail (this will break kubectl)..."

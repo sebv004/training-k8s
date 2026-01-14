@@ -198,9 +198,9 @@ EOF
         "17-etcd-failure")
             # Dynamically find control plane node
             local ctrl_node=$(docker ps --filter "name=control-plane" --format '{{.Names}}' | head -1)
-            # Fix the data-dir path in etcd manifest
-            docker exec "${ctrl_node}" sed -i 's|--data-dir=/var/lib/etcd-broken|--data-dir=/var/lib/etcd|g' /etc/kubernetes/manifests/etcd.yaml
-            docker exec "${ctrl_node}" sed -i 's|path: /var/lib/etcd-broken|path: /var/lib/etcd|g' /etc/kubernetes/manifests/etcd.yaml
+            # Fix the data-dir path in etcd manifest (handle any number of -broken suffixes)
+            docker exec "${ctrl_node}" sed -i 's|--data-dir=/var/lib/etcd[^"]*|--data-dir=/var/lib/etcd|g' /etc/kubernetes/manifests/etcd.yaml
+            docker exec "${ctrl_node}" sed -i 's|path: /var/lib/etcd[^$]*$|path: /var/lib/etcd|g' /etc/kubernetes/manifests/etcd.yaml
             # Wait for etcd and API server to recover
             print_status "$YELLOW" "WAIT" "Waiting for etcd to recover (up to 90s)..."
             for i in {1..18}; do
