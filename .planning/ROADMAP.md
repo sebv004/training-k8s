@@ -38,6 +38,22 @@ Plans:
 - Run full validation suite to verify all 21 labs work correctly
 - Each lab cycle: setup (broken) → fix → verify (pass) → teardown
 
+### Phase 7: Kubeadm Theory Section
+
+**Goal:** Add comprehensive kubeadm content to part1-theory covering cluster lifecycle and troubleshooting
+**Depends on:** Phase 6
+**Plans:** 1 plan
+
+Plans:
+- [x] 07-01: kubeadm operations theory (init, join, tokens, reset, config)
+
+**Details:**
+- Cluster creation with kubeadm (init, join, token management)
+- Certificate management (view, renew, troubleshoot expiry)
+- Node health troubleshooting (kubelet, static pods, control plane components)
+- Upgrade procedures
+- Backup and restore considerations
+
 ---
 
 ## Overview
@@ -66,6 +82,7 @@ Build a comprehensive Kubernetes interview preparation program: theory refresh c
 | 4. Polish & Validation | v1.0 | 2/2 | Complete | 2026-01-12 |
 | 5. Advanced Infrastructure Labs | v1.1 | 2/2 | Complete | 2026-01-14 |
 | 6. Validate Labs on KIND | v1.1 | 1/1 | Complete | 2026-01-14 |
+| 7. Kubeadm Theory Section | v1.1 | 1/1 | Complete | 2026-01-14 |
 
 **v1.0:** 4 phases, 16 plans, 100% complete
-**v1.1:** 2 phases, 3 plans, 100% complete
+**v1.1:** 3 phases, 4 plans, 100% complete

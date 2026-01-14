@@ -12,6 +12,7 @@ The Cluster Architecture, Installation & Configuration domain covers **25% of th
 | [etcd](etcd.md) | Backup, restore, snapshots, cluster health |
 | [Worker Nodes](worker-nodes.md) | kubelet, kube-proxy, container runtime, node conditions |
 | [Cluster Upgrades](cluster-upgrades.md) | kubeadm upgrade process, version skew, draining nodes |
+| [kubeadm](kubeadm.md) | Cluster init, node join, tokens, reset, configuration |
 | [High Availability](high-availability.md) | Stacked vs external etcd, multi-master setup |
 | [CRDs](crds.md) | Custom Resource Definitions, custom controllers |
 
@@ -30,6 +31,7 @@ The Cluster Architecture, Installation & Configuration domain covers **25% of th
 4. Practice kubeadm upgrade workflow on a test cluster
 5. Know the static pod manifest locations (`/etc/kubernetes/manifests/`)
 6. Understand stacked vs external etcd topologies for HA
+7. Know kubeadm init/join commands and token management for cluster bootstrap
 
 ## Quick Reference Commands
 
@@ -49,6 +51,11 @@ ETCDCTL_API=3 etcdctl snapshot save /backup/etcd-snapshot.db \
 # Cluster upgrade check
 kubeadm upgrade plan
 kubectl drain <node> --ignore-daemonsets --delete-emptydir-data
+
+# kubeadm operations
+kubeadm token create --print-join-command   # Get join command
+kubeadm config images pull                  # Pre-pull images
+kubeadm certs check-expiration              # Check cert expiry
 
 # Node status
 kubectl describe node <node-name>
